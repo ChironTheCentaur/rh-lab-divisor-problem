@@ -1,0 +1,37 @@
+import HardyDivisorOmega
+
+#print axioms DirichletDivisorProblem.HardyD1.mellin_divisorError_of_one_lt
+#print axioms DirichletDivisorProblem.HardyD1.differentiableAt_G
+#print axioms DirichletDivisorProblem.HardyD1.G_eq_of_im_ne_zero
+#print axioms DirichletDivisorProblem.HardyD1.plancherel_G
+#print axioms DirichletDivisorProblem.HardyD1.tendsto_eps_mul_integral
+#print axioms DirichletDivisorProblem.HardyD1.lowerBoundD_of_unconditional
+#print axioms DirichletDivisorProblem.HardyD1.divisor_error_hardy_of_lowerBound
+#print axioms DirichletDivisorProblem.HardyD2.zeta_eq_chi_mul
+#print axioms DirichletDivisorProblem.HardyD2.norm_Gamma_ge
+#print axioms DirichletDivisorProblem.HardyD2.norm_cos_ge
+#print axioms DirichletDivisorProblem.HardyD2.norm_chi_ge
+#print axioms DirichletDivisorProblem.HardyD2.norm_zeta_ge
+#print axioms DirichletDivisorProblem.HardyD2.norm_zeta_sq_div_sq_ge
+#print axioms HardyOmegaFC.Vendor.Stirling.vertical_stirling
+#print axioms DirichletDivisorProblem.HardyD3.norm_tailFn_le
+#print axioms DirichletDivisorProblem.HardyD3.norm_integral_exp_Icc_le
+#print axioms DirichletDivisorProblem.HardyD3.sum_rpow_le
+#print axioms DirichletDivisorProblem.HardyD3.sq_integral_le
+#print axioms DirichletDivisorProblem.HardyD3.first_moment
+#print axioms DirichletDivisorProblem.HardyD3.fourth_moment_ge
+#print axioms DirichletDivisorProblem.HardyD3.norm_zeta_neg
+#print axioms DirichletDivisorProblem.HardyD3.fourth_moment_ge_neg
+#print axioms DirichletDivisorProblem.HardyD4.continuous_f
+#print axioms DirichletDivisorProblem.HardyD4.pointwise_ge
+#print axioms DirichletDivisorProblem.HardyD4.block_ge
+#print axioms DirichletDivisorProblem.HardyD4.T₀_rpow_le
+#print axioms DirichletDivisorProblem.HardyD4.two_pow_rpow_le
+#print axioms DirichletDivisorProblem.HardyD4.eps_mul_integral_ge
+#print axioms DirichletDivisorProblem.HardyD4.lowerBoundD
+#print axioms DirichletDivisorProblem.divisor_error_hardy
+#print axioms DirichletDivisorProblem.DirichletD0.divisorSummatory_eq
+#print axioms DirichletDivisorProblem.DirichletD0.xlogx_sub_le
+#print axioms DirichletDivisorProblem.DirichletD0.log_le_two_sqrt
+#print axioms DirichletDivisorProblem.DirichletD0.abs_divisorError_le
+#print axioms DirichletDivisorProblem.divisor_error_dirichlet
