@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Statement fidelity for hardy_omega_fc against formal-conjectures (FC).
 
-    python3 -I controls/hardy_omega_fc_fidelity.py FC_CHECKOUT [--self-test] [--only divisor|circle]
+    python3 -I controls/hardy_omega_fc_fidelity.py FC_CHECKOUT [--self-test] [--only divisor|circle|circle_c1]
 
 FC_CHECKOUT is a checkout of google-deepmind/formal-conjectures at PIN (any other commit is refused).
 For each target file pair (ours, FC) compares, after whitespace normalisation, every definition the statement
@@ -38,11 +38,33 @@ TARGETS = {
                                             "FormalConjecturesForMathlib/Geometry/2d.lean"], [
         ("N", "noncomputable abbrev N ", False, ("closedBall", "ball"), 0),
         ("E", "noncomputable abbrev E ", False, ("π * r ^ 2", "π * r ^ 3"), 0),
-        ("error_not_isLittleO", "theorem error_not_isLittleO ", True, ("√√r.log", "√r.log"), 0),
         ("c_namespace", "namespace GaussCircleProblem", False, ("GaussCircleProblem", "GaussCircleProblm"), 0),
         ("c_open1", "open Filter\n", False, ("Filter", "Finset"), 0),
         ("c_open2", "open scoped EuclideanGeometry Real Topology", False, ("Real Topology", "Topology"), 0),
         ("R2_notation", 'scoped[EuclideanGeometry] notation "ℝ²"', False, ("Fin 2", "Fin 3"), 1),
+        # C6: the theorem lives in CircleHardy.lean (it imports the proof, which imports Circle.lean's definitions);
+        # that file's namespace and open lines are checked too, since they are what the statement elaborates under.
+        ("error_not_isLittleO", "theorem error_not_isLittleO ", True, ("√√r.log", "√r.log"), 0,
+         "HardyOmegaFC/CircleHardy.lean"),
+        ("ch_namespace", "namespace GaussCircleProblem", False, ("GaussCircleProblem", "GaussCircleProblm"), 0,
+         "HardyOmegaFC/CircleHardy.lean"),
+        ("ch_open1", "open Filter\n", False, ("Filter", "Finset"), 0, "HardyOmegaFC/CircleHardy.lean"),
+        ("ch_open2", "open scoped EuclideanGeometry Real Topology", False, ("Real Topology", "Topology"), 0,
+         "HardyOmegaFC/CircleHardy.lean"),
+    ]),
+    # C1 (rung 1 of track C): FC's definitions, plus the conclusion of
+    # `HardyC1.error_not_isLittleO_of_smoothedVoronoi` (CircleReduction.lean) compared with FC's statement text.
+    # The full `circle` target (the theorem `error_not_isLittleO` itself) applies from rung C6 on.
+    "circle_c1": ("HardyOmegaFC/Circle.lean", ["FormalConjectures/Wikipedia/GaussCircleProblem.lean",
+                                               "FormalConjecturesForMathlib/Geometry/2d.lean"], [
+        ("N", "noncomputable abbrev N ", False, ("closedBall", "ball"), 0),
+        ("E", "noncomputable abbrev E ", False, ("π * r ^ 2", "π * r ^ 3"), 0),
+        ("c_namespace", "namespace GaussCircleProblem", False, ("GaussCircleProblem", "GaussCircleProblm"), 0),
+        ("c_open1", "open Filter\n", False, ("Filter", "Finset"), 0),
+        ("c_open2", "open scoped EuclideanGeometry Real Topology", False, ("Real Topology", "Topology"), 0),
+        ("R2_notation", 'scoped[EuclideanGeometry] notation "ℝ²"', False, ("Fin 2", "Fin 3"), 1),
+        ("c1_conclusion", "¬E =o[atTop] (fun r => √r * √√r.log) := by", True, ("√√r.log", "√r.log"), 0,
+         "HardyOmegaFC/CircleReduction.lean"),
     ]),
 }
 

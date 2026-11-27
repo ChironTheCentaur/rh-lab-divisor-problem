@@ -8,3 +8,11 @@ import HardyOmegaFC.FourthMoment
 import HardyOmegaFC.Glue
 import HardyOmegaFC.DivisorHardy
 import HardyOmegaFC.DivisorDirichlet
+import HardyOmegaFC.Circle
+import HardyOmegaFC.CircleLattice
+import HardyOmegaFC.CircleReduction
+import HardyOmegaFC.DiscFourier
+import HardyOmegaFC.DiscAsymp
+import HardyOmegaFC.CirclePoisson
+import HardyOmegaFC.CircleVoronoi
+import HardyOmegaFC.CircleHardy
