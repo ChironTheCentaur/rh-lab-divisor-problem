@@ -1,5 +1,9 @@
-import LeanClassics.DensityMV
-import LeanClassics.DensityTail
+module
+
+public import LeanClassics.DensityMV
+public import LeanClassics.DensityTail
+
+
 
 /-!
 # Mean square of `ζ` on `Re s = σ > 1/2`: `∫_1^X |ζ(σ + it)|² dt ≪ X`, uniformly in `σ`
@@ -16,6 +20,8 @@ Montgomery–Vaughan),
 square `≤ (σ₂² + X²) (π/2) N^{−2σ} ≤ (π/2)(σ₂² + X)` (`DensityTail`, Plancherel). Then
 `|a + b + c + d|² ≤ 4(|a|² + |b|² + |c|² + |d|²)`.
 -/
+
+@[expose] public section
 
 open Complex Real Set MeasureTheory Filter
 

@@ -1,7 +1,11 @@
-import HardyOmegaFC.DiscFourier
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+module
+
+public import HardyOmegaFC.DiscFourier
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+
+
 
 /-!
 # Gauss circle problem, rung C4: the asymptotic of the disc transform `I`
@@ -18,6 +22,8 @@ rectangle `[-1,1] × [-1,0]` and holomorphic inside, so Cauchy–Goursat moves `
 `O(e^{-2πt})`. What is left is `∫_0^1 √s e^{-2πts} ds = Γ(3/2)(2πt)^{-3/2} + O(t^{-5/2})` (Mathlib's
 `integral_rpow_mul_exp_neg_mul_Ioi`). No limit in the height is taken (height 1 suffices).
 -/
+
+@[expose] public section
 
 open Real MeasureTheory Set intervalIntegral
 open scoped FourierTransform

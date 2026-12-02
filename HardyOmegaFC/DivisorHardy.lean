@@ -1,4 +1,8 @@
-import HardyOmegaFC.Glue
+module
+
+public import HardyOmegaFC.Glue
+
+
 
 /-!
 # Hardy's Ω result for the Dirichlet divisor problem, in formal-conjectures' exact wording
@@ -11,6 +15,8 @@ Apache-2.0, Copyright 2026 The Formal Conjectures Authors), under the same `open
 
 Proof: D1 (`divisor_error_hardy_of_lowerBound`) applied to D4 (`HardyD4.lowerBoundD`). No hypothesis.
 -/
+
+@[expose] public section
 
 open Filter Asymptotics Real
 

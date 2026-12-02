@@ -1,7 +1,11 @@
-import HardyOmegaFC.CirclePoisson
-import HardyOmegaFC.DiscAsymp
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Summable
+module
+
+public import HardyOmegaFC.CirclePoisson
+public import HardyOmegaFC.DiscAsymp
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Summable
+
+
 
 /-!
 # Gauss circle problem, rung C5: the smoothed Voronoi expansion
@@ -19,6 +23,8 @@ import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Summable
   (`∑ ‖k‖^{-5/2} < ∞` via Mathlib's Eisenstein-series lattice sum), `summable_w_all`, `integrable_phi_N`,
   and the assembly with C2's `smoothed_poisson`. Constant `C = 4 + 130 ∑ ‖k‖^{-5/2}`, `R₀ = 2`.
 -/
+
+@[expose] public section
 
 open MeasureTheory Real Set Filter Topology GaussCircleProblem
 open HardyC1

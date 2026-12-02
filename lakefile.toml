@@ -16,3 +16,12 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 name = "HardyDivisorOmega"
 roots = ["HardyDivisorOmega"]
 globs = ["HardyDivisorOmega", "HardyOmegaFC", "HardyOmegaFC.+", "LeanClassics.+", "Zeta23.+"]
+
+[[lean_lib]]
+name = "Palomar"
+
+[[lean_lib]]
+name = "GaussCircleUpper"
+
+[[lean_lib]]
+name = "GaussCircleExact"

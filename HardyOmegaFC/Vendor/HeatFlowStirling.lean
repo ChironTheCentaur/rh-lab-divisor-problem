@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+
 
 /-!
 # Heat-flow D4d-2: an explicit vertical Stirling bound, uniform in the real part
@@ -27,6 +31,8 @@ the continued `log Γ` branch, but that identification is not stated. `vertical_
 
 No hypotheses. Imports Mathlib only.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory intervalIntegral
 open scoped Real Nat

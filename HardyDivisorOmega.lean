@@ -1,1 +1,4 @@
-import HardyOmegaFC
+module
+
+public import HardyOmegaFC
+

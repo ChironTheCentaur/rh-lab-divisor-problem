@@ -1,4 +1,9 @@
-import HardyDivisorOmega
+module
+
+public import HardyDivisorOmega
+
+
+@[expose] public section
 
 #print axioms DirichletDivisorProblem.HardyD1.mellin_divisorError_of_one_lt
 #print axioms DirichletDivisorProblem.HardyD1.differentiableAt_G

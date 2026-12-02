@@ -1,5 +1,9 @@
-import HardyOmegaFC.Divisor
-import LeanClassics.DivisorProblem
+module
+
+public import HardyOmegaFC.Divisor
+public import LeanClassics.DivisorProblem
+
+
 
 /-!
 # Dirichlet's `O(√x)` bound for the divisor problem, in formal-conjectures' exact wording
@@ -14,6 +18,8 @@ Proof: the integer case is `LeanClassics.DivisorProblem.abs_sum_sigma_zero_sub_l
 `|∑_{n≤N} d(n) − N log N − (2γ−1)N| ≤ 10√N`, already in rh-lab); passing from `N = ⌊x⌋` to real `x` costs
 `0 ≤ x log x − N log N ≤ log x + 1` and `|2γ−1|`. No hypothesis.
 -/
+
+@[expose] public section
 
 open Filter Asymptotics Real
 

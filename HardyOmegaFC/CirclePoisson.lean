@@ -1,7 +1,11 @@
-import HardyOmegaFC.CircleReduction
-import HardyOmegaFC.DiscFourier
-import Mathlib.Analysis.Fourier.AddCircleMulti
-import Mathlib.Analysis.PSeries
+module
+
+public import HardyOmegaFC.CircleReduction
+public import HardyOmegaFC.DiscFourier
+public import Mathlib.Analysis.Fourier.AddCircleMulti
+public import Mathlib.Analysis.PSeries
+
+
 
 /-!
 # Gauss circle problem, rung C2: Poisson summation for the radially smoothed count
@@ -11,6 +15,8 @@ uniformly summable and whose Fourier transform is summable on `ℤᵈ`. Mathlib 
 (`UnitAddTorus.hasSum_mFourier_series_apply_of_summable`) but only the 1-D Poisson formula; this is the `d`-dimensional
 version, proved the same way (periodise, descend to the torus, unfold the Fourier coefficients).
 -/
+
+@[expose] public section
 
 open MeasureTheory ContinuousMap Topology Set UnitAddTorus TopologicalSpace Function
 

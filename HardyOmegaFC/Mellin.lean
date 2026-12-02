@@ -1,7 +1,11 @@
-import HardyOmegaFC.Divisor
-import LeanClassics.ZetaFourthMoment
-import Mathlib.NumberTheory.LSeries.SumCoeff
-import Mathlib.NumberTheory.Harmonic.ZetaAsymp
+module
+
+public import HardyOmegaFC.Divisor
+public import LeanClassics.ZetaFourthMoment
+public import Mathlib.NumberTheory.LSeries.SumCoeff
+public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
+
+
 
 /-!
 # Rung D1, part 1: the Mellin transform of the divisor error on `Re s > 1`
@@ -15,6 +19,8 @@ Proof. Abel summation in Mathlib's form (`LSeries_eq_mul_integral_of_nonneg`) wi
 `∫_{x>1} x · x^{−s−1} = 1/(s−1)` (`integral_Ioi_cpow_of_lt`) and `∫_{x>1} x log x · x^{−s−1} = 1/(s−1)²`
 (fundamental theorem of calculus with `F(x) = −log x · x^{1−s}/(s−1) − x^{1−s}/(s−1)²`).
 -/
+
+@[expose] public section
 
 open Filter Asymptotics Real Complex MeasureTheory Set Topology ArithmeticFunction LSeries
 open scoped ArithmeticFunction.sigma

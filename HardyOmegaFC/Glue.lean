@@ -1,6 +1,10 @@
-import HardyOmegaFC.Plancherel
-import HardyOmegaFC.Chi
-import HardyOmegaFC.FourthMoment
+module
+
+public import HardyOmegaFC.Plancherel
+public import HardyOmegaFC.Chi
+public import HardyOmegaFC.FourthMoment
+
+
 
 /-!
 # Rung D4: dyadic glue, `LowerBoundD` proved
@@ -15,6 +19,8 @@ For `0 < ε ≤ 1/8` write `f ε t = ‖ζ(1/4+ε+it)² / (1/4+ε+it)‖²`.
   Every block is `≥ B^{−4ε} / (64 K⁴)` with `B = T₀ 2^M`, and `B^{4ε} ≤ T₀^{1/2} · 2^5 = 6400 · 32`, so the
   `M ≥ 1/ε` blocks give `ε ∫_ℝ f ε ≥ c := 1 / (6400 · 32 · 64 · K⁴)`. No geometric series.
 -/
+
+@[expose] public section
 
 open Filter Asymptotics Real Complex MeasureTheory Set Topology
 open scoped Interval

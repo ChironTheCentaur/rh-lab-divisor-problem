@@ -1,7 +1,11 @@
-import HardyOmegaFC.Mellin
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Complex.Convex
+module
+
+public import HardyOmegaFC.Mellin
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Complex.Convex
+
+
 
 /-!
 # Rung D1, part 2: continuation of `G` to `Re s > 1/4` under `Δ(x) = O(x^{1/4})`
@@ -15,6 +19,8 @@ import Mathlib.Analysis.Complex.Convex
   avoids the removable singularity at `s = 1`: on each vertical line the identity holds off the single point
   `t = 0`, which is all the Plancherel step needs.
 -/
+
+@[expose] public section
 
 open Filter Asymptotics Real Complex MeasureTheory Set Topology
 

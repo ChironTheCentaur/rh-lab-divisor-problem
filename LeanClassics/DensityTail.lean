@@ -1,5 +1,9 @@
-import LeanClassics.NymanPlancherel
-import LeanClassics.RealZeros
+module
+
+public import LeanClassics.NymanPlancherel
+public import LeanClassics.RealZeros
+
+
 
 /-!
 # Mean square of the Euler–Maclaurin remainder of `ζ` on a vertical line
@@ -14,6 +18,8 @@ of `g(w) = (⌊N/w⌋ + 1/2 − N/w) w^{σ − 1/2}` (for `w < 1`; `0` at `w = 1
 (`Nyman.Plancherel.integral_norm_sq_mellin`) bounds the integral over the whole line by
 `2π N^{−2σ} ∫_0^1 |g|² ≤ (π/2) N^{−2σ}`.
 -/
+
+@[expose] public section
 
 open Complex Real Set MeasureTheory Filter
 

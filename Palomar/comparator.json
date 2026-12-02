@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "DirichletDivisorProblem.divisor_error_dirichlet",
+    "DirichletDivisorProblem.divisor_error_hardy",
+    "GaussCircleProblem.error_le",
+    "GaussCircleProblem.error_not_isLittleO",
+    "GaussCircleProblem.exact_form_floor"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

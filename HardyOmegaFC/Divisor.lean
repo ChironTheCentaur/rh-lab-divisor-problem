@@ -1,30 +1,57 @@
-import Mathlib.NumberTheory.Harmonic.EulerMascheroni
-import Mathlib.NumberTheory.Divisors
+module
+
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.NumberTheory.Divisors
+public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 
 /-!
-# Dirichlet divisor problem: formal-conjectures' definitions
+# Dirichlet divisor problem and Gauss circle problem: formal-conjectures' definitions
 
-The namespace, the `open` line and the definitions `divisorSummatory` and `divisorError` below are copied
-verbatim from google-deepmind/formal-conjectures, `FormalConjectures/Wikipedia/DirichletDivisorProblem.lean`
-(commit `ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8`; Apache-2.0, Copyright 2026 The Formal Conjectures Authors).
-formal-conjectures is on another Lean toolchain and cannot be imported, so the definitions are copied, and
-`controls/hardy_omega_fc_fidelity.py` checks the copy token for token against the pinned commit.
-
-FC's target `divisor_error_hardy` is added (with its proof) only at rung D4.
+Copied verbatim from google-deepmind/formal-conjectures
+(`DirichletDivisorProblem.lean` and `GaussCircleProblem.lean`, Apache-2.0).
+Declared together in one module so auxiliary proof-cache names match `Palomar.Challenge`.
 -/
+
+@[expose] public section
+
+section DivisorSection
 
 open Filter Asymptotics Real
 
 namespace DirichletDivisorProblem
 
-/-- The divisor summatory function $D(x) = \sum_{n \le x} d(n)$, where $d(n)$ is the number of
-divisors of $n$. -/
+/-- The divisor summatory function `D(x) = ∑_{n ≤ x} d(n)`. -/
 noncomputable def divisorSummatory (x : ℝ) : ℝ :=
   ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, (n.divisors.card : ℝ)
 
-/-- The error term $\Delta(x) = D(x) - x \log x - (2\gamma - 1) x$ in the divisor summatory
-asymptotic, where $\gamma$ is the Euler–Mascheroni constant. -/
+/-- The error term `Δ(x) = D(x) - x log x - (2γ - 1) x`. -/
 noncomputable def divisorError (x : ℝ) : ℝ :=
   divisorSummatory x - x * Real.log x - (2 * eulerMascheroniConstant - 1) * x
 
 end DirichletDivisorProblem
+
+end DivisorSection
+
+section CircleSection
+
+scoped[EuclideanGeometry] notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+open Filter
+open scoped EuclideanGeometry Real Topology
+
+namespace GaussCircleProblem
+
+/-- Number of lattice points `(m, n) ∈ ℤ²` inside the closed ball of radius `r`. -/
+noncomputable abbrev N (r : ℝ) : ℕ :=
+  { (m, n) : ℤ × ℤ | !₂[↑m, ↑n] ∈ Metric.closedBall (0 : ℝ²) r }.ncard
+
+/-- Error term `E(r) = N(r) - π r^2`. -/
+noncomputable abbrev E (r : ℝ) : ℝ := N r - π * r ^ 2
+
+end GaussCircleProblem
+
+end CircleSection

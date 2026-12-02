@@ -1,5 +1,9 @@
-import HardyOmegaFC.Circle
-import HardyOmegaFC.CircleLattice
+module
+
+public import HardyOmegaFC.Circle
+public import HardyOmegaFC.CircleLattice
+
+
 
 /-!
 # Gauss circle problem, rung C1: the Diophantine reduction
@@ -18,6 +22,8 @@ Take `δ = 2/√M`, `R₂ = e^M` and Dirichlet's simultaneous approximation (`di
 `‖k‖² ≤ M` has `cos ≤ -1/2`, the rest is a tail `≤ 36 M^{1/4} e^{-4π}`, so the series is `≤ -(1/120)(M/4)^{1/4}`
 (`main_sum_le`), while `log 2R ≤ 6M`. Comparing, `(M/4)^{1/4} ≤ 240π (C + 425)`: false for large `M`.
 -/
+
+@[expose] public section
 
 open GaussCircleProblem Real Filter MeasureTheory Asymptotics
 open scoped EuclideanGeometry

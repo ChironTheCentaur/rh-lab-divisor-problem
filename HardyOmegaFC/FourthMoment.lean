@@ -1,6 +1,10 @@
-import Mathlib
-import LeanClassics.DensityMeanSquare
-import LeanClassics.ZetaMeanSquare
+module
+
+public import Mathlib
+public import LeanClassics.DensityMeanSquare
+public import LeanClassics.ZetaMeanSquare
+
+
 
 /-!
 # Hardy Ω, rung D3: the fourth moment of `ζ` is large right of the critical line
@@ -24,6 +28,8 @@ Proof of the first moment. Euler–Maclaurin at `N = ⌈T²⌉` (`LeanClassics.D
 
 Negative `t` by `riemannZeta_conj`. Constants are not sharp. No hypotheses beyond the stated ranges.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set
 open scoped Real Interval

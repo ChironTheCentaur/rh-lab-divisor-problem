@@ -1,4 +1,8 @@
-import HardyOmegaFC.CircleVoronoi
+module
+
+public import HardyOmegaFC.CircleVoronoi
+
+
 
 /-!
 # Hardy-Landau Ω result for the Gauss circle problem, in formal-conjectures' exact wording
@@ -12,6 +16,8 @@ Apache-2.0, Copyright 2025 The Formal Conjectures Authors), under the same `open
 Proof: C1 (`HardyC1.error_not_isLittleO_of_smoothedVoronoi`) applied to C5 (`HardyC5.smoothedVoronoiC`, which uses
 C2 Poisson, C3 disc transform, C4 `J₁` asymptotic). No hypothesis.
 -/
+
+@[expose] public section
 
 open Filter
 

@@ -1,6 +1,10 @@
-import HardyOmegaFC.Continuation
-import LeanClassics.NymanPlancherel
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import HardyOmegaFC.Continuation
+public import LeanClassics.NymanPlancherel
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+
 
 /-!
 # Rung D1, part 3: Plancherel and the reduction to a lower bound for `∫ |ζ(s)²/s|²`
@@ -19,6 +23,8 @@ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
   lower bound only when the integrand is integrable (here integrability is derived, not assumed), so it is implied by
   the unconditional form `c ≤ ε ∫ |ζ²/s|²` of the plan.
 -/
+
+@[expose] public section
 
 open Filter Asymptotics Real Complex MeasureTheory Set Topology FourierTransform
 

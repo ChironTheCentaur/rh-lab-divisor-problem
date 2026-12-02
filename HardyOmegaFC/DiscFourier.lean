@@ -1,8 +1,12 @@
-import HardyOmegaFC.Circle
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import HardyOmegaFC.Circle
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Integral.Prod
+
+
 
 /-!
 # Gauss circle problem, rung C3: the Fourier transform of a disc
@@ -20,6 +24,8 @@ Route: rotate `ξ` onto the first axis (an orthonormal basis with first vector `
 so it preserves volume and the disc), pass to `ℝ × ℝ`, Fubini (the vertical section of the disc at `a` has length
 `2√(ρ²-a²)`, which is `0` off `[-ρ, ρ]` because `√` of a negative is `0`), scale `a = ρy`, and fold the odd sine part.
 -/
+
+@[expose] public section
 
 open Real MeasureTheory Set intervalIntegral
 open scoped EuclideanGeometry FourierTransform

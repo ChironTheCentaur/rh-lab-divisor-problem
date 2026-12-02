@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+
 
 /-!
 # Dirichlet's divisor problem: `∑_{n ≤ N} d(n) = N log N + (2γ − 1) N + O(√N)`
@@ -12,6 +16,8 @@ identity (`hyperbola`) gives `∑_{a ≤ N} ⌊N/a⌋ = 2 ∑_{a ≤ M} ⌊N/a�
 `∑_{a ≤ M} ⌊N/a⌋ = N H_M − O(M)` (`floor_sum`) and `0 ≤ H_M − log M − γ ≤ 1/M`
 (`harmonic_approx`, from Mathlib's bounds on `eulerMascheroniSeq` and `eulerMascheroniSeq'`).
 -/
+
+@[expose] public section
 
 open Real Finset ArithmeticFunction
 

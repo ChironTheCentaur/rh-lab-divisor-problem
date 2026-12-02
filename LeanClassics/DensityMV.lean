@@ -1,5 +1,9 @@
-import LeanClassics.ZetaMeanSquare
-import Zeta23.MV.Final
+module
+
+public import LeanClassics.ZetaMeanSquare
+public import Zeta23.MV.Final
+
+
 
 /-!
 # Mean value of a Dirichlet polynomial on an interval (Montgomery–Vaughan form)
@@ -18,6 +22,8 @@ zeta23 (`Zeta23.MV.mvDiag_thirteen`: `|B(u)| ≤ 13 ∑ |y_r(u)|²/δ_r`), bound
 Dirichlet polynomial, `λ_n = −log(n + 1)` and `δ_n = 1/(n + 2)` (from `log y ≥ 1 − 1/y`), and
 `(n + 1)^{−2σ}(n + 2) ≤ 2`.
 -/
+
+@[expose] public section
 
 open Complex Real Set Filter
 

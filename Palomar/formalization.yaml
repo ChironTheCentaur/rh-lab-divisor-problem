@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Dirichlet Divisor Problem and Gauss Circle Problem: Upper Bounds, Exact Formula, and Hardy''s
+    Ω-Theorems'
+  description: 'Complete Lean 4 / Mathlib formalization of five classical lattice-point and divisor asymptotics
+    matching google-deepmind/formal-conjectures verbatim: (1) Dirichlet''s hyperbola-method upper bound
+    Δ(x) = O(x^(1/2)); (2) Hardy''s 1916 Ω-bound Δ(x) ≠ o(x^(1/4)) for the Dirichlet divisor error term;
+    (3) Gauss''s upper bound |E(r)| ≤ 2√2 π r for the circle lattice-point error term; (4) Hardy''s 1915/1916
+    Ω-bound E(r) ≠ o(r^(1/2) (log r)^(1/4)) for the Gauss circle problem; and (5) Jacobi''s exact floor-sum
+    identity N(r) = 1 + 4 ∑_{i=0}^∞ (⌊r²/(4i+1)⌋ - ⌊r²/(4i+3)⌋). The Hardy Ω-bounds are proved via Mellin
+    transforms, Plancherel / fourth-moment bounds for ζ(s), Voronoi-type smoothed identities, and Poisson
+    summation.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N37
+  - 11P21
+  - 11M06
+sources:
+- title: Über die Bestimmung der mittleren Werthe in der Zahlentheorie
+  authors:
+  - P. G. L. Dirichlet
+  type: paper
+  location: Abhandl. Königl. Preuss. Akad. Wiss. (1849), 69-83
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves Δ(x) = O(x^(1/2)) via the hyperbola method.
+- title: On Dirichlet's divisor problem
+  authors:
+  - G. H. Hardy
+  type: paper
+  location: Proc. London Math. Soc. (2) 15 (1916), 1-25
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves Δ(x) ≠ o(x^(1/4)) and E(r) ≠ o(r^(1/2) (log r)^(1/4)).
+- title: 'Ramanujan: Twelve Lectures on Subjects Suggested by His Life and Work'
+  authors:
+  - G. H. Hardy
+  type: book
+  location: Chelsea Publishing Company, 3rd ed. (1959), p. 67
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Records Gauss's upper bound |E(r)| ≤ 2√2 π r and the Gauss circle lattice-point error problem.
+- title: Zeta23 and PrimeNumberTheoremAnd analytic number theory modules
+  authors:
+  - Alex Kontorovich
+  - Terence Tao
+  - Anthropic PBC
+  type: repository
+  location: Adapted Zeta23/ and FromPNTPlus/ analytic modules included in this repository
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Supplies analytic zeta bounds, Mellin/Fourier utilities, and mean-value estimates used in HardyOmegaFC
+    and LeanClassics.
+completeness:
+  scope: partial
+  note: Formalizes all five solved theorems across DirichletDivisorProblem.lean and GaussCircleProblem.lean.
+    The two open exponent-1/4 / 1/2+o(1) conjectures remain open and are not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, verbatim statement-matching
+      audits against google-deepmind/formal-conjectures, and local axiom audits.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: local machine
+    prompting_notes: Combined elementary unit-square covering (Gauss), Jacobi two-squares character sum
+      (exact floor formula), Dirichlet hyperbola method, and analytic Mellin/Plancherel/Poisson-summation
+      proofs of Hardy's Ω-theorems.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and Lean
+    formalization, with automated statement-fidelity and axiom checks.
+fidelity:
+  divergences: None relative to FormalConjectures/Wikipedia/DirichletDivisorProblem.lean and GaussCircleProblem.lean;
+    all definitions and five theorem statements match verbatim.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: 'All target theorems were checked verbatim against google-deepmind/formal-conjectures, compiled
+    cleanly under Lean 4.35.0, and audited with #print axioms.'
+alignment:
+  namespace: DirichletDivisorProblem, GaussCircleProblem
+  statements:
+  - source: Dirichlet (1849), hyperbola method upper bound
+    lean: DirichletDivisorProblem.divisor_error_dirichlet
+    module: HardyOmegaFC.DivisorDirichlet
+    status: proved
+    note: Verbatim match to FormalConjectures.
+  - source: Hardy (1916), Ω(x^(1/4)) lower bound for Δ(x)
+    lean: DirichletDivisorProblem.divisor_error_hardy
+    module: HardyOmegaFC.DivisorHardy
+    status: proved
+    note: Verbatim match to FormalConjectures.
+  - source: Gauss, upper bound |E(r)| ≤ 2√2 π r
+    lean: GaussCircleProblem.error_le
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to GaussCircleUpper.error_le_aux.
+  - source: Hardy (1915/1916) / Landau, Ω(r^(1/2)(log r)^(1/4)) lower bound for E(r)
+    lean: GaussCircleProblem.error_not_isLittleO
+    module: HardyOmegaFC.CircleHardy
+    status: proved
+    note: Verbatim match to FormalConjectures.
+  - source: Jacobi two-squares / exact floor formula for N(r)
+    lean: GaussCircleProblem.exact_form_floor
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to GaussCircleExact.exact_form_floor_aux.
+acknowledgements: Built on Lean 4, Mathlib, problem statements from google-deepmind/formal-conjectures,
+  and adapted analytic number theory infrastructure from PrimeNumberTheoremAnd and Zeta23 (Anthropic PBC).

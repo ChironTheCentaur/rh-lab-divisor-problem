@@ -1,4 +1,8 @@
-import LeanClassics.ZetaMeanSquare
+module
+
+public import LeanClassics.ZetaMeanSquare
+
+
 
 /-!
 # For `σ > 1`, `(1/T) ∫_0^T |ζ(σ + it)|⁴ dt → ζ(2σ)⁴/ζ(4σ)`
@@ -15,6 +19,8 @@ Proof. `ζ(s)² = ∑ d(n) n^{−s}` for `Re s > 1` (`sq_zeta_eq`, from Mathlib'
 factor `∑_e (e + 1)² x^e = (1 + x)/(1 − x)³ = (1 − x²)/(1 − x)⁴`, `x = p^{−s}`, compared with
 `riemannZeta_eulerProduct` at `s` and `2s`.
 -/
+
+@[expose] public section
 
 open Complex Real Set Filter Topology ArithmeticFunction LSeries
 open scoped LSeries.notation ArithmeticFunction.zeta

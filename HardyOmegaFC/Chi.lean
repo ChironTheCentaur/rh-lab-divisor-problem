@@ -1,5 +1,9 @@
-import Mathlib
-import HardyOmegaFC.Vendor.HeatFlowStirling
+module
+
+public import Mathlib
+public import HardyOmegaFC.Vendor.HeatFlowStirling
+
+
 
 /-!
 # Hardy Ω, rung D2: the functional-equation factor `χ` is large left of the critical line
@@ -22,6 +26,8 @@ only `|y · arg z| ≤ |y| π/2` (so no case split on the sign of `y`); `‖cos 
 triangle inequality; `‖(2π)^{s−1}‖ = (2π)^{σ−1} ≥ 1/(2π)`. Constants are not sharp. No hypotheses beyond the
 stated ranges; Mathlib plus the vendored file only.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real
